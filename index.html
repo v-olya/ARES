@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content=" IČO Formulář">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <!-- Marked.js for Markdown rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <title>Formulář</title>
+    <link rel="stylesheet" href="style.css">
+    </style>
+</head>
+
+<body>
+
+    <form id="mainForm">
+    <h1>Vygoogli si podnikatele</h1>
+    <h2>a ulož do databáze :]</h2>
+        <label for="obchodniJmeno">Hledat podle názvu</label>
+        <div class="search-input-wrapper">
+            <input type="search" id="obchodniJmeno" name="obchodniJmeno" pattern="[A-Za-zÁČĎÉĚÍŇÓŘŠŤÚŮÝŽáčďéěíňóřšťúůýž0-9\s\-.,]+"
+                    title="Pouze písmena, mezery, pomlčky, tečky, čárky a uvozovky" required minlength="2" maxlength="100"
+                    autocomplete="off">
+            <button type="button" id="clearSearch" class="close-icon-button" title="Vymazat" tabindex="-1"
+                aria-label="Vymazat pole">&#x2715;</button>
+        </div>
+    <div id="autocomplete-results"></div>
+
+        <label for="ico">IČO</label>
+        <input type="text" id="ico" name="ico" pattern="\d{8,10}" title="Pouze číslice, 8-10 znaků" minlength="8" maxlength="10">
+
+        <label for="icoId">DIČ</label>
+        <input type="text" id="icoId" name="icoId" pattern="[A-Za-z0-9_]+" title="Pouze latinská písmena, číslice a podtržítka" required minlength="8" maxlength="20">
+
+        <fieldset>
+            <legend>Sídlo</legend>
+            <label for="nazevStatu">Stát</label>
+            <input type="text" id="nazevStatu" name="nazevStatu" pattern="[A-Za-zÁČĎÉĚÍŇÓŘŠŤÚŮÝŽáčďéěíňóřšťúůýž\s\-]+"
+                title="Pouze písmena, mezery a pomlčky" required minlength="2" maxlength="100">
+
+            <label for="textovaAdresa">Adresa</label>
+            <textarea id="textovaAdresa" name="textovaAdresa" pattern="[A-Za-zÁČĎÉĚÍŇÓŘŠŤÚŮÝŽáčďéěíňóřšťúůýž0-9\s\-.,"]+" title="Pouze písmena, čísla, mezery, pomlčky, tečky, čárky a uvozovky" required minlength="5" maxlength="200" rows="2"></textarea>
+        </fieldset>
+
+        <label for="description">Popis (měl by podporovat markdown)</label>
+            <textarea id="description" name="description" rows="4" maxlength="500"></textarea>
+        <div id="markdown-preview"></div>
+
+        <div class="email-checkbox-row">
+            <label for="sendEmail" class="send-email-label">
+                <input type="checkbox" id="sendEmail" name="sendEmail" value="1" class="input-checkbox">Oznámení
+            </label>
+            <input type="email" id="email" name="email" placeholder="Zadejte email" maxlength="100"
+                class="input-email">
+        </div>
+    <div id="message"></div>
+
+        <button type="submit">Odeslat</button>
+    </form>
+    <script src="main.js"></script>
+</body>
+
+</html>
