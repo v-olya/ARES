@@ -4,24 +4,17 @@ button[disabled] {
 html {
   height: 100dvh;
 }
-/* Design Tokens - Sophisticated Blue-Gray */
+
 :root {
-  --form-bg: #ffffff;
-  --form-bg-accent: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+  --form-bg: #fff;
+  --form-bg-accent: linear-gradient(145deg, #fff 0%, #f8fafc 100%);
   --form-border: #cbd5e1;
-  --form-line: #e2e8f0;
   --color-accent: #475569;
   --text-color: #334155;
-  --input-bg: #ffffff;
+  --input-bg: #fff;
   --input-border: #cbd5e1;
-  --input-border-hover: #94a3b8;
   --input-border-focus: #3b82f6;
-  --focus-ring: #3b82f6;
   --btn-gradient: linear-gradient(90deg, #38757c 0%, #a6caf2 100%);
-  --btn-bg-hover: #334155;
-  --info-bg: #eff6ff;
-  --info-border: #93c5fd;
-  --info-text: #1d4ed8;
   --warn-bg: #fef3c7;
   --warn-border: #fbbf24;
   --warn-text: #d97706;
@@ -35,8 +28,8 @@ body {
   margin: 2em;
   background-size: 3px 3px;
   background-color: #f0f4f8;
-  background-image: linear-gradient(0deg, #0000 0, #e2e8f0 3px),
-    linear-gradient(90deg, #0000 0, #e2e8f0 5px);
+  background-image: linear-gradient(0deg, transparent 0, #e2e8f0 3px),
+    linear-gradient(90deg, transparent 0, #e2e8f0 5px);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
     "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
     sans-serif;
@@ -64,7 +57,7 @@ h1,
 h2:not(#markdown-preview h2) {
   text-align: center;
   color: #2c5aa0;
-  text-shadow: 1px 1px 0px #ffffff, 2px 2px 0px #cbd5e1, 3px 3px 0px #94a3b8,
+  text-shadow: 1px 1px 0px #fff, 2px 2px 0px #cbd5e1, 3px 3px 0px #94a3b8,
     4px 4px 8px rgba(0, 0, 0, 0.15);
   font-weight: 700;
   letter-spacing: 0.4px;
@@ -270,14 +263,15 @@ fieldset {
   padding: 1em;
   border: 1.5px solid var(--input-border);
   border-radius: var(--radius-md);
-  background: linear-gradient(180deg, #ffffff 0%, #f5f9fc 100%);
+  background: linear-gradient(180deg, #fff 0%, #f5f9fc 100%);
 }
 legend {
   font-weight: 600;
   color: var(--color-accent);
 }
 input[type="text"],
-input[type="search"] {
+input[type="search"],
+input[type="email"] {
   width: 100%;
   max-width: 100%;
   min-width: 0;
@@ -300,7 +294,7 @@ select:focus {
   border-color: var(--input-border-focus);
   box-shadow: 0 0 0 2px rgba(107, 194, 255, 0.18);
 }
-/* Some browsers use a UA outline even when outline:none is set; make baseline transparent */
+/* Some browsers use anoutline even when outline:none is set; make baseline transparent */
 input[type="text"],
 input[type="search"],
 input[type="email"],
@@ -336,20 +330,7 @@ button::-moz-focus-inner {
     transition: none;
   }
 }
-input[type="email"] {
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
-  padding: 0.7em 1em;
-  margin-top: 0.3em;
-  border-radius: var(--radius-md);
-  border: 1.5px solid var(--input-border);
-  background: var(--input-bg);
-  transition: border-color 0.2s, box-shadow 0.2s;
-  font-size: 1em;
-}
-/* Removed stray duplicate textarea style block */
+
 button {
   padding: 0.5em 1em;
 }
